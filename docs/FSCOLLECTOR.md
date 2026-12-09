@@ -7,6 +7,8 @@ For every object, it describes how it can be exported or loaded and how it is be
 ---------------------------------------------------
 ## Index
 * [FileSystemCollector](#filesystemcollector)
+    - [RuleMode](#rulemode)
+	---------------------------------------------------
 	- [DiffFile](#difffilefile)
 	---------------------------------------------------
 	- [File](#filepath-metadata-size-content_hash)
@@ -37,6 +39,11 @@ For every object, it describes how it can be exported or loaded and how it is be
         - [import_diff_from_report_db](#import_diff_from_report_dbdb_cursor-run_ids-report)
         - [get_report_tree_structure](#get_report_tree_structure)
         - [create_report_tables](#create_report_tablesdb_cursor)
+
+---------------------------------------------------
+
+## RuleMode
+Rule mode enumeration.
 
 ---------------------------------------------------
 
@@ -206,19 +213,19 @@ Inherits from [ACollector](./COLLECTOR.md#acollector).
 _Attributes_:
 - Inherits from [ACollector](./COLLECTOR.md#acollector)
 
-### set_rule(*__rule, exclude=False__*)
+### set_rule(*__rule, mode=RuleMode.INCLUDE__*)
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Add directory to walk.
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;_Arguments_:\
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;rule (str): path to the directory to walk.\
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exclude (bool): flag that tells if the rule must be applied or not. (default: False)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;mode (str): tag that tells if the rule must be applied or not. (default: "include")
 
-### set_rules(*__rules, exclude=False__*)
+### set_rules(*__rules, mode=RuleMode.INCLUDE__*)
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Add a list of directories to walk.
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;_Arguments_:\
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;rules (list[str]): list of path to the directories to walk.\
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exclude (bool): flag that tells if the rule must be applied or not. (default: False)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;mode (str): tag that tells if the rule set must be applied or not. (default: "include")
 
 ### get_content()
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Get the list of File System collector root files and directories it contains.
