@@ -195,6 +195,11 @@ class DiffFile(ACollectible):
 		query = f"""INSERT INTO report_files VALUES (?, ?, ?, ?)"""
 		db_cursor.execute(query, (report_id, run_id, self.inode, status))
 
+class RuleMode:
+	""" Rule modes enumeration. """
+	INCLUDE = "include"
+	EXCLUDE = "exclude"
+
 
 class File(ACollectible):
 	"""
@@ -749,10 +754,6 @@ class Directory(File):
 
 		return False
 
-
-class RuleMode:
-	INCLUDE = "include"
-	EXCLUDE = "exclude"
 
 class LinFileSystemCollector(ACollector):
 	"""
