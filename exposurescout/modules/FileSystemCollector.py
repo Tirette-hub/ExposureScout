@@ -750,6 +750,10 @@ class Directory(File):
 		return False
 
 
+class RuleMode:
+	INCLUDE = "include"
+	EXCLUDE = "exclude"
+
 class LinFileSystemCollector(ACollector):
 	"""
 	Linux/Unix FileSystem collector.
@@ -787,31 +791,41 @@ class LinFileSystemCollector(ACollector):
 
 		return True
 
-	def set_rule(self, rule, exclude=False):
+	def set_rule(self, rule, mode=RuleMode.INCLUDE):
 		"""
 		Add directory to walk.
 
 		Arguments:
 			rule (str): path to the directory to walk.
-			exclude (bool): flag that tells if the rule must be applied or not. (default: False)
+			mode (str): tag that tells if the rule must be applied or not. (default: "include")
 		"""
-		if not exclude:
+		if mode == RuleMode.INCLUDE:
 			self.include_rules.append(rule)
-		else:
+		elif mode == RuleMode.EXCLUDE:
 			self.exclude_rules.append(rule)
+		else:
+			raise ValueError("Invalid rule mode.")
 
-	def set_rules(self, rules, exclude=False):
+	def set_rules(self, rules, mode=RuleMode.INCLUDE):
 		"""
 		Add a list of directories to walk.
 
 		Arguments:
 			rules (list[str]): list of path to the directories to walk.
-			exclude (bool): flag that tells if the rules must be applied or not. (default: False)
+			mode (str): tag that tells if the rule set must be applied or not. (default: "include")
 		"""
-		if not exclude:
-			self.include_rules = rules
+		if mode == RuleMode.INCLUDE:
+			if self.include_rules == []:
+				self.include_rules = rules
+			else:
+				self.include_rules.extend(rules)
+		elif mode == RuleMode.EXCLUDE:
+			if self.exclude_rules == []:
+				self.exclude_rules = rules
+			else:
+				self.exclude_rules.extend(rules)
 		else:
-			self.exclude_rules = rules
+			raise ValueError("Invalid rule mode.")
 
 	def get_content(self):
 		"""

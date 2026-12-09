@@ -312,18 +312,30 @@ class GUIApp(tk.Tk):
 						collector = self.collectors[c.get()-1]()
 
 						if collector.name == "File System Collector":
-							collector.set_rule("/dev")
-							collector.set_rule("/home")
-							collector.set_rule("/media")
-							collector.set_rule("/mnt")
-							collector.set_rule("/opt")
-							collector.set_rule("/srv")
-							# collector.set_rule("/sys")
-							collector.set_rule("/usr")
-							collector.set_rule("/var")
+							# collector.set_rule("/dev")
+							# collector.set_rule("/home")
+							# collector.set_rule("/media")
+							# collector.set_rule("/mnt")
+							# collector.set_rule("/opt")
+							# collector.set_rule("/srv")
+							# collector.set_rule("/usr")
+							# collector.set_rule("/var")
+							collector.set_rules([
+								"/dev",
+								"/home",
+								"/media",
+								"/mnt",
+								"/opt",
+								"/srv",
+								"/usr",
+								"/var"
+							])
 
-							collector.set_rule("/var/run", exclude=True)
-							#collector.set_rule("/sys/block", exclude=True)
+							collector.set_rule(
+								"/var/run",
+								mode=modules.RuleMode.EXCLUDE
+							)
+						# collector.set_rule("/sys/block", mode=modules.RuleMode.EXCLUDE)
 
 						#print(f"Adding collector {c.get()-1}: {collector}")
 						self.manager.add_collector(collector)
